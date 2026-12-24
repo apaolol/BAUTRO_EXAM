@@ -14,38 +14,41 @@
 <body>
 
     <!-- Contains the signup form. Submitting it sends the user to the feed. -->
-    <form id="box1" action="feed.html" method="get">
+    <form id="box1" action="signup.html" method="post">
 
         <!-- Heading with zero shame -->
         <h2>Create Your Account*</h2>
-        <p><small>*Account not included.</small></p>
+        <p><small>*Use a password with at least 12 characters.</small></p>
 
         <!-- Input field for the user's display name -->
         <label for="fullname">Full Name</label>
-        <input id="fullname" type="text" placeholder="Your name (we won't remember it)" required>
+        <input id="fullname" type="text" placeholder="Your name" autocomplete="name" required>
 
         <!-- Input field for the chosen username -->
         <label for="username">Username</label>
-        <input id="username" type="text" placeholder="Pick anything, then use qwer" required minlength="3">
+        <input id="username" type="text" placeholder="Choose a username" autocomplete="username" required minlength="3" maxlength="32">
 
         <!-- Input field for the email address; the browser checks the format -->
         <label for="email">Email</label>
-        <input id="email" type="email" placeholder="Email (we'll never email you, we can't)" required>
+        <input id="email" type="email" placeholder="Email" autocomplete="email" required>
 
         <!-- Input field for the password -->
         <label for="password">Password</label>
-        <input id="password" type="password" placeholder="Anything works, then use 1234 anyway" required>
+        <input id="password" type="password" placeholder="Choose a password" autocomplete="new-password" required minlength="12" maxlength="128">
 
         <!-- Submits the form; the browser blocks it if any field is invalid -->
         <button type="submit">Sign Up</button>
 
         <!-- Persuasive link to the login page -->
         <p>
-            Already have an account? You don't.
-            <a href="login.html">Click here to log in as qwer / 1234</a>
+            Already have an account?
+            <a href="login.html">Log in</a>
         </p>
 
     </form>
+
+    <script src="../src/js/api.js"></script>
+    <script src="../src/js/signup.js"></script>
 
     <!-- Default footer -->
     <footer class="footer">

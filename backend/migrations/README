@@ -1,0 +1,2 @@
+Use the backend's Alembic installation with `python -m alembic upgrade head`.
+The connection uses BAUTROBOOK_DB_PATH through app.database.

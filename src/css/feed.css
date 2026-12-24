@@ -39,3 +39,19 @@
         max-width: 100%;
     }
 }
+
+.comments-panel {
+    overflow-wrap: anywhere;
+}
+
+.comments-panel li {
+    margin-block: 12px;
+}
+
+.comments-panel textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-block: 8px;
+    font: inherit;
+}

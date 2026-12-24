@@ -15,3 +15,6 @@ document.addEventListener("click", function (event) {
         dropdown.classList.remove("show");
     }
 });
+
+document.querySelector('#profileDropdown a[href="../index.html"]')
+    ?.addEventListener("click", () => sessionStorage.removeItem("bautrobook-token"));

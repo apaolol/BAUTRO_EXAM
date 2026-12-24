@@ -19,11 +19,11 @@
 
         <!-- Input field for the username -->
         Username
-        <input id="user" type="text">
+        <input id="user" type="text" aria-label="Username" autocomplete="username">
 
         <!-- Input field for the password -->
         Password
-        <input id="pass" type="password">
+        <input id="pass" type="password" aria-label="Password" autocomplete="current-password">
 
         <!-- Calls the login function using the entered username and password -->
         <button type="button" onclick="clickButton(document.getElementById('user').value, document.getElementById('pass').value)">
@@ -31,11 +31,11 @@
         </button>
 
         <p>
-            Forgot your password? Impossible. It's <strong>1234</strong>.
-            The username is <strong>qwer</strong>. You're welcome.
+            Log in with the <strong>username</strong> and <strong>password</strong> you signed up with.
         </p>
 
         <!-- Loads the JavaScript responsible for checking login credentials -->
+        <script src="../src/js/api.js"></script>
         <script src="../src/js/login.js"></script>
 
     </div>

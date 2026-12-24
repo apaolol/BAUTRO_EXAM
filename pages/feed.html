@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../src/css/feed.css">
 </head>
 
-<body>
+<body data-protected>
     <!-- Default Header -->
     <header class="header">
     <div class="header-right">
@@ -47,7 +47,7 @@
                 <!-- Passes the clicked button to the function in likeComment.js. -->
                 <button onclick="likePost(this)">❤️ Like</button>
                 <span data-count="124">124 likes</span>
-                <button onclick="commentPost()">💬 Comment</button>
+                <button onclick="commentPost(this)">💬 Comment</button>
             </p>
         </div>
     </div>
@@ -65,7 +65,7 @@
             <p>
                 <button onclick="likePost(this)">❤️ Like</button>
                 <span data-count="104">104 likes</span>
-                <button onclick="commentPost()">💬 Comment</button>
+                <button onclick="commentPost(this)">💬 Comment</button>
             </p>
         </div>
     </div>
@@ -83,7 +83,7 @@
             <p>
                 <button onclick="likePost(this)">❤️ Like</button>
                 <span data-count="567">567 likes</span>
-                <button onclick="commentPost()">💬 Comment</button>
+                <button onclick="commentPost(this)">💬 Comment</button>
             </p>
         </div>
     </div>
@@ -101,12 +101,13 @@
             <p>
                 <button onclick="likePost(this)">❤️ Like</button>
                 <span data-count="1124">1124 likes</span>
-                <button onclick="commentPost()">💬 Comment</button>
+                <button onclick="commentPost(this)">💬 Comment</button>
             </p>
         </div>
     </div>
 
     <!-- Handles Like and Comment button interactions. -->
+    <script src="../src/js/api.js"></script>
     <script src="../src/js/likeComment.js"></script>
 
     <script src="../src/js/profileDropdown.js"></script>

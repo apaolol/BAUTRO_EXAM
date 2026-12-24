@@ -1,22 +1,53 @@
-// Prompts the user to edit each profile field using its current value.
-const editProfile = () => {
-    document.getElementById("name").textContent =
-        prompt("Name:", document.getElementById("name").textContent);
+let savedProfile;
+let profileDraft;
+const [editButton, saveButton] = document.querySelectorAll("#profileActions button");
+editButton.disabled = true;
+saveButton.disabled = true;
 
-    document.getElementById("username").textContent =
-        prompt("Username:", document.getElementById("username").textContent);
+function editProfile() {
+    if (!savedProfile) return;
+    const draft = {};
+    const labels = { full_name: "Name", username: "Username", bio: "Bio", about: "About Me", interests: "Interests" };
+    for (const [field, label] of Object.entries(labels)) {
+        const value = prompt(label + ":", (profileDraft || savedProfile)[field] || "");
+        if (value === null) return;
+        draft[field] = value;
+    }
+    profileDraft = { ...savedProfile, ...draft };
+    showProfile(profileDraft);
+    saveButton.disabled = false;
+}
 
-    document.getElementById("bio").textContent =
-        prompt("Bio:", document.getElementById("bio").textContent);
+async function saveChanges() {
+    if (saveButton.disabled || !profileDraft) return;
+    const changes = {};
+    for (const field of Object.keys(profileFields)) {
+        if ((savedProfile[field] || "") !== profileDraft[field]) changes[field] = profileDraft[field];
+    }
+    if (!Object.keys(changes).length) {
+        profileDraft = undefined;
+        saveButton.disabled = true;
+        return;
+    }
+    editButton.disabled = true;
+    saveButton.disabled = true;
+    try {
+        savedProfile = await api("/users/me", { method: "PATCH", data: changes });
+        profileDraft = undefined;
+        showProfile(savedProfile);
+        alert("Profile saved.");
+    } catch (error) {
+        reportError(error);
+        saveButton.disabled = false;
+    } finally {
+        editButton.disabled = false;
+    }
+}
 
-    document.getElementById("about").textContent =
-        prompt("About Me:", document.getElementById("about").textContent);
-
-    document.getElementById("interests").textContent =
-        prompt("Interests:", document.getElementById("interests").textContent);
-};
-
-// Displays a placeholder error instead of saving the changes.
-const saveChanges = () => {
-    alert("ERROR 404: You don't have access. Send 500 to 09560635269 to save changes.");
-};
+if (requireSession()) {
+    api("/users/me").then((profile) => {
+        savedProfile = profile;
+        showProfile(profile);
+        editButton.disabled = false;
+    }).catch(reportError);
+}

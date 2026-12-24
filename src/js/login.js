@@ -1,13 +1,29 @@
-// Demo credentials used to check the submitted login information.
-const user = 'qwer';
-const pass = '1234';
+const loginButton = document.querySelector("#box1 button");
 
-// Checks the entered username and password.
-const clickButton = (a, b) => {
-    if (a == user && b == pass) {
-        alert('Login Success!');
-        document.location.href = 'feed.html';
-    } else {
-        alert('Wrong username or password!');
+async function clickButton(username, password) {
+    if (loginButton.disabled) return;
+    if (!username.trim() || !password) {
+        alert("Enter your username and password.");
+        return;
     }
-};
+    loginButton.disabled = true;
+    try {
+        await signIn(username, password);
+        location.replace("feed.html");
+    } catch (error) {
+        reportError(error);
+    } finally {
+        loginButton.disabled = false;
+    }
+}
+
+document.querySelector("#box1").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target.matches("input")) {
+        event.preventDefault();
+        loginButton.click();
+    }
+});
+
+if (new URLSearchParams(location.search).has("expired")) {
+    document.querySelector("#box1 p").textContent = "Your session expired. Log in again.";
+}

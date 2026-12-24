@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../src/css/universalStyles.css">
     <link rel="stylesheet" href="../src/css/profile.css">
 </head>
-<body>
+<body data-protected>
 
     <!-- Header provides homepage access and the profile dropdown menu -->
     <header class="header">
@@ -77,7 +77,7 @@
             <!-- Contains the friend-request button and its status message -->
             <div id="friendActions">
                 <button id="friendButton" onclick="addFriend()">Add Friend</button>
-                <span id="friendStatus"></span>
+                <span id="friendStatus" role="status"></span>
             </div>
         </div>
     </div>
@@ -86,6 +86,7 @@
     <script src="../src/js/profileDropdown.js"></script>
 
     <!-- Loads the JavaScript for sending or cancelling a friend request -->
+    <script src="../src/js/api.js"></script>
     <script src="../src/js/addFriend.js"></script>
 
     <!-- Footer containing navigation links and copyright information -->
